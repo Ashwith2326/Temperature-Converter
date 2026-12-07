@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Convert temperatures between Celsius, Fahrenheit and Kelvin with accurate results.">
+  <meta name="theme-color" content="#F5F4EF">
+  <title>Temperature Converter — THERMO.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="THERMO home">
+        <span class="brand-mark" aria-hidden="true"><img src="images/thermometer.svg" alt=""></span>
+        <span class="brand-copy"><strong>THERMO<span>.</span></strong><small>Temperature Converter</small></span>
+      </a>
+      <p class="header-note"><span class="status-dot" aria-hidden="true"></span> Accurate by design</p>
+    </header>
+
+    <main id="home">
+      <section class="page-intro" aria-labelledby="page-title">
+        <p class="eyebrow"><span aria-hidden="true">01</span> Temperature, made simple</p>
+        <h1 id="page-title">Temperature <span>Converter</span></h1>
+        <p>Convert temperatures between Celsius, Fahrenheit and Kelvin with accurate results.</p>
+      </section>
+
+      <div class="app-layout">
+        <section class="converter-card" aria-labelledby="converter-title">
+          <div class="card-heading">
+            <div>
+              <p class="section-label">CONVERSION STUDIO</p>
+              <h2 id="converter-title">Enter a temperature</h2>
+            </div>
+            <span class="precision-note">3 units <span aria-hidden="true">·</span> one result</span>
+          </div>
+
+          <form id="converter-form" novalidate>
+            <div class="form-grid">
+              <div class="field-group">
+                <label for="temperature-input">Enter Temperature</label>
+                <div class="input-shell">
+                  <input id="temperature-input" name="temperature" type="text" inputmode="decimal" autocomplete="off" placeholder="Enter a temperature" aria-describedby="validation-message" aria-invalid="false">
+                  <button class="clear-input" id="clear-input" type="button" aria-label="Clear temperature input" disabled>×</button>
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="input-unit">Input Unit</label>
+                <select id="input-unit" name="unit">
+                  <option value="C">Celsius (°C)</option>
+                  <option value="F">Fahrenheit (°F)</option>
+                  <option value="K">Kelvin (K)</option>
+                </select>
+              </div>
+            </div>
+
+            <p class="validation-message" id="validation-message" role="status" aria-live="polite" hidden>
+              <span class="error-mark" aria-hidden="true">!</span>
+              <span id="validation-text"></span>
+            </p>
+
+            <div class="action-row">
+              <button class="button button-primary" type="submit">
+                <span>Convert Temperature</span><span class="button-arrow" aria-hidden="true">→</span>
+              </button>
+              <button class="button button-secondary" id="reset-button" type="button">Reset</button>
+              <button class="button button-swap" id="cycle-unit" type="button" aria-label="Cycle input unit">
+                <span aria-hidden="true">↔</span><span>Cycle unit</span>
+              </button>
+            </div>
+          </form>
+
+          <section class="results-section" id="results-section" aria-labelledby="results-title" aria-live="polite" hidden>
+            <div class="results-heading">
+              <div>
+                <p class="section-label">YOUR CONVERSION</p>
+                <h2 id="results-title">Equivalent temperatures</h2>
+              </div>
+              <p class="result-source-note" id="result-source-note"></p>
+            </div>
+            <div class="result-grid">
+              <article class="result-card result-celsius" data-result-card="C">
+                <div class="result-topline">
+                  <span class="result-icon"><img src="images/thermometer.svg" alt="" aria-hidden="true"></span>
+                  <span class="result-unit">Celsius</span>
+                  <span class="source-badge" hidden>Input</span>
+                </div>
+                <p class="result-number"><output class="result-value" data-result-value="C">—</output><span>°C</span></p>
+                <button class="copy-button" type="button" data-copy-unit="C" aria-label="Copy Celsius result">Copy <span aria-hidden="true">⧉</span></button>
+              </article>
+              <article class="result-card result-fahrenheit" data-result-card="F">
+                <div class="result-topline">
+                  <span class="result-icon" aria-hidden="true">
+                    <svg viewBox="0 0 48 48" focusable="false"><circle cx="24" cy="24" r="8" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M24 4v7m0 26v7M4 24h7m26 0h7M9.9 9.9l5 5m18.2 18.2 5 5m0-28.2-5 5M14.9 33.1l-5 5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"/></svg>
+                  </span>
+                  <span class="result-unit">Fahrenheit</span>
+                  <span class="source-badge" hidden>Input</span>
+                </div>
+                <p class="result-number"><output class="result-value" data-result-value="F">—</output><span>°F</span></p>
+                <button class="copy-button" type="button" data-copy-unit="F" aria-label="Copy Fahrenheit result">Copy <span aria-hidden="true">⧉</span></button>
+              </article>
+              <article class="result-card result-kelvin" data-result-card="K">
+                <div class="result-topline">
+                  <span class="result-icon" aria-hidden="true">
+                    <svg viewBox="0 0 48 48" focusable="false"><circle cx="24" cy="24" r="3.5" fill="currentColor"/><ellipse cx="24" cy="24" rx="18" ry="7.5" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(-35 24 24)"/><ellipse cx="24" cy="24" rx="18" ry="7.5" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(35 24 24)"/><circle cx="39" cy="13" r="2" fill="currentColor"/></svg>
+                  </span>
+                  <span class="result-unit">Kelvin</span>
+                  <span class="source-badge" hidden>Input</span>
+                </div>
+                <p class="result-number"><output class="result-value" data-result-value="K">—</output><span>K</span></p>
+                <button class="copy-button" type="button" data-copy-unit="K" aria-label="Copy Kelvin result">Copy <span aria-hidden="true">⧉</span></button>
+              </article>
+            </div>
+          </section>
+
+          <p class="copy-announcement" id="copy-announcement" role="status" aria-live="polite"></p>
+        </section>
+
+        <aside class="side-column" aria-label="Temperature tools">
+          <section class="side-card examples-card" aria-labelledby="examples-title">
+            <div class="side-card-heading">
+              <div><p class="section-label">QUICK START</p><h2 id="examples-title">Try an example</h2></div>
+              <span class="examples-mark" aria-hidden="true">°</span>
+            </div>
+            <div class="example-list">
+              <button class="example-button" type="button" data-example-value="0">
+                <span class="example-symbol cold-symbol" aria-hidden="true">❄</span>
+                <span><strong>Water freezes</strong><small>0 °C</small></span><span class="example-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="example-button" type="button" data-example-value="25">
+                <span class="example-symbol mild-symbol" aria-hidden="true">◌</span>
+                <span><strong>Room temperature</strong><small>25 °C</small></span><span class="example-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="example-button" type="button" data-example-value="100">
+                <span class="example-symbol warm-symbol" aria-hidden="true">♨</span>
+                <span><strong>Water boils</strong><small>100 °C</small></span><span class="example-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="example-button" type="button" data-example-value="-273.15">
+                <span class="example-symbol absolute-symbol" aria-hidden="true">−</span>
+                <span><strong>Absolute zero</strong><small>−273.15 °C</small></span><span class="example-arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+            <p class="helper-note">Choose a value to fill the converter, then convert.</p>
+          </section>
+
+          <section class="side-card history-card" aria-labelledby="history-title">
+            <div class="side-card-heading">
+              <div><p class="section-label">THIS SESSION</p><h2 id="history-title">Recent conversions</h2></div>
+              <button class="clear-history" id="clear-history" type="button" disabled>Clear history</button>
+            </div>
+            <ol class="history-list" id="history-list" aria-live="polite"></ol>
+            <p class="history-empty" id="history-empty">Your recent conversions will appear here.</p>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p><span class="footer-brand">THERMO.</span> Clear conversions, no guesswork.</p>
+      <p>Calculations retain full precision; values display to two decimal places.</p>
+    </footer>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
